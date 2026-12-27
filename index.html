@@ -2553,7 +2553,11 @@ tune:[
 ['tune',"night",["Eine kleine Nachtmusik","The Four Seasons","The Marriage of Figaro","Water Music"],"Mozart. The title means 'a little night music'."],
 ['tune',"ent",["The Entertainer","Maple Leaf Rag","Black and White Rag","The Charleston"],"Scott Joplin's rag, made famous again by the film The Sting."],
 ['tune',"hope",["Land of Hope and Glory","Jerusalem","Rule, Britannia!","I Vow to Thee, My Country"],"Elgar's march, sung every year at the Last Night of the Proms."],
-['tune',"sailor",["What Shall We Do with the Drunken Sailor?","Blow the Man Down","Wellerman","The Hornpipe"],"Early in the morning, traditionally."]],
+['tune',"sailor",["What Shall We Do with the Drunken Sailor?","Blow the Man Down","Wellerman","The Hornpipe"],"Early in the morning, traditionally."],
+['tune',"danube",["The Blue Danube","The Nutcracker","Radetzky March","The Merry Widow"],"Johann Strauss. Vienna rings in every New Year with it."],
+['tune',"morning",["Morning Mood","The Lark Ascending","Clair de Lune","The Swan"],"Grieg again, from Peer Gynt. It's set in the Moroccan desert."],
+['tune',"plum",["Dance of the Sugar Plum Fairy","Carnival of the Animals","Swan Lake","Danse Macabre"],"From The Nutcracker, written for a brand new instrument, the celesta."],
+['tune',"bride",["Bridal Chorus","Mendelssohn's Wedding March","Canon in D","Ave Maria"],"Here comes the bride. It's from Wagner's opera Lohengrin."]],
 // [title, artist or fact, what to ask, other accepted answers]
 hum:[
 ["Mr Brightside","The Killers"],["Wonderwall","Oasis"],["Angels","Robbie Williams"],["Bohemian Rhapsody","Queen"],["We Will Rock You","Queen"],
@@ -2586,28 +2590,33 @@ const SECS={hum:75,mc:20,tf:15,flag:20,num:35,order:40,type:30,emo:35,tune:30,ow
 const HINT={hum:'',mc:'',tf:'True or false?',flag:'',num:'Closest number wins',order:'Put these in order',type:'Type your answer',emo:'Guess the film',tune:'Listen up',own:'',final:'For your wager'};
 const HOW=(k,timed)=>({hum:"Your phone gets a secret song. Hum it, sing it or play it while the others guess. You win 500 for every team that gets it.",
 cat:(timed?"Quick right answers score the most. ":"No rush: every right answer scores the same, however long you take. ")+"Everyone has one joker to double a question, so watch for a good one.",
-tune:"Listen to the clip and pick the tune. You can replay it as often as you like."+(timed?" The faster you lock in, the more you score.":""),
+tune:"Classical pieces and traditional tunes. Listen, then pick the right one. You can replay it as often as you like."+(timed?" The faster you lock in, the more you score.":""),
 own:"Listen to the song or watch the picture clear, then type your answer. Replay as often as you like."+(timed?" Quick answers score more.":""),
 final:"One question left. Choose how many points to risk: get it right and you win them, get it wrong and they're gone."})[k];
 const HEAD={hum:'Party piece',tune:'Name that tune',own:'The Quinns\' own round',final:'The last wager'};
-// TUNES: all old enough to be out of copyright, played by the page itself. note:beats, - is a rest
+// TUNES: all old enough to be out of copyright, performed by the page itself.
+// [beats a minute, instrument, melody, backing chords]; note:beats, - is a rest. 'oct' doubles the tune an octave down
 const TUNES={
-elise:[112,"E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1 -:.5 C4:.5 E4:.5 A4:.5 B4:1 -:.5 E4:.5 G#4:.5 B4:.5 C5:1 -:.5 E4:.5 E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1.5"],
-ode:[132,"E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 E4:1.5 D4:.5 D4:2 E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 D4:1.5 C4:.5 C4:2"],
-king:[138,"B2:.5 C#3:.5 D3:.5 E3:.5 F#3:.5 D3:.5 F#3:1 F3:.5 C#3:.5 F3:1 E3:.5 C3:.5 E3:1 B2:.5 C#3:.5 D3:.5 E3:.5 F#3:.5 D3:.5 F#3:.5 B3:.5 A3:.5 F#3:.5 D3:.5 F#3:.5 A3:2"],
-tell:[144,"B4:.25 B4:.25 B4:.5 B4:.25 B4:.25 B4:.5 B4:.25 B4:.25 E5:.5 F#5:.5 G#5:.5 B4:.25 B4:.25 B4:.5 B4:.25 B4:.25 B4:.5 E5:.25 G#5:.25 F#5:.5 D#5:.5 B4:.5 B4:.25 B4:.25 B4:.5 B4:.25 B4:.25 B4:.5 B4:.25 B4:.25 E5:.5 F#5:.5 G#5:.5 E5:.25 G#5:.25 B5:1.25 A5:.25 G#5:.25 F#5:.25 E5:.5 G#5:.5 E5:1"],
-cancan:[150,"C4:2 D4:.5 F4:.5 E4:.5 D4:.5 G4:1 G4:1 G4:.5 A4:.5 E4:.5 F4:.5 D4:1 D4:1 D4:.5 F4:.5 E4:.5 D4:.5 C4:.5 C5:.5 B4:.5 A4:.5 G4:.5 F4:.5 E4:.5 D4:.5 C4:2"],
-swan:[88,"E5:2 A4:.5 B4:.5 C5:.5 D5:.5 E5:1.5 C5:.5 E5:1.5 C5:.5 E5:1.5 A4:.5 C5:.5 A4:.5 F4:.5 C5:.5 A4:3"],
-skye:[126,"D4:1.5 E4:.5 D4:1 G4:2 G4:1 A4:1.5 B4:.5 A4:1 D5:3 B4:1.5 A4:.5 B4:1 E4:2 E4:1 D4:3"],
-grace:[92,"D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 G4:2 E4:1 D4:2 D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 D5:4"],
-valk:[230,"B3:1.5 F#3:.5 B3:1 D4:3 B3:3 D4:1.5 B3:.5 D4:1 F#4:3 D4:3 F#4:1.5 D4:.5 F#4:1 A4:3 A3:3 D4:1.5 A3:.5 D4:1 F#4:5"],
-fifth:[200,"-:.5 G3:.5 G3:.5 G3:.5 D#3:3 -:1 F3:.5 F3:.5 F3:.5 D3:4 -:.5 G3:.5 G3:.5 G3:.5 D#3:.5 G#3:.5 G#3:.5 G#3:.5 G3:.5 D#4:.5 D#4:.5 D#4:.5 C4:2"],
-toccata:[96,"A4:.2 G4:.2 A4:1.8 G4:.25 F4:.25 E4:.25 D4:.25 C#4:.8 D4:2 -:.6 A3:.2 G3:.2 A3:1.6 E3:.5 F3:.5 C#3:.5 D3:2 -:.4 A2:.2 G2:.2 A2:1.8 G2:.25 F2:.25 E2:.25 D2:.25 C#2:.8 D2:2.4"],
-night:[138,"G4:1 -:.5 D4:.5 G4:1 -:.5 D4:.5 G4:.5 D4:.5 G4:.5 B4:.5 D5:2 C5:1 -:.5 A4:.5 C5:1 -:.5 A4:.5 C5:.5 A4:.5 F#4:.5 A4:.5 D4:2"],
-ent:[84,"D4:.25 D#4:.25 E4:.25 C5:.5 E4:.25 C5:.5 E4:.25 C5:1.25 C5:.25 D5:.25 D#5:.25 E5:.25 C5:.25 D5:.25 E5:.5 B4:.25 D5:.5 C5:1.5"],
-hope:[96,"C5:2 B4:.5 C5:.5 D5:1 A4:2 G4:2 F4:2 E4:.5 F4:.5 G4:1 D4:4"],
-sailor:[150,"A4:1 A4:.5 A4:.5 A4:1 A4:.5 A4:.5 A4:1 D4:1 F4:1 A4:1 G4:1 G4:.5 G4:.5 G4:1 G4:.5 G4:.5 G4:1 C4:1 E4:1 G4:1 A4:1 A4:.5 A4:.5 A4:1 A4:.5 A4:.5 A4:1 B4:1 C5:1 D5:1 C5:1 A4:1 G4:1 E4:1 D4:2 D4:2"],
-auld:[104,"C4:1 F4:1.5 F4:.5 F4:1 A4:1 G4:1.5 F4:.5 G4:1 A4:1 F4:1.5 F4:.5 A4:1 C5:1 D5:3"]};
+elise:[112,'piano',"E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1 -:.5 C4:.5 E4:.5 A4:.5 B4:1 -:.5 E4:.5 G#4:.5 B4:.5 C5:1 -:.5 E4:.5 E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4:1.5","-:4 Am:3 E:3 Am:2 -:4 Am:2"],
+ode:[126,'strings',"E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 E4:1.5 D4:.5 D4:2 E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 D4:1.5 C4:.5 C4:2","C:4 G:4 C:4 G:4 C:4 G:4 C:4 G:2 C:2"],
+king:[140,'pluck',"B2:.5 C#3:.5 D3:.5 E3:.5 F#3:.5 D3:.5 F#3:1 F3:.5 C#3:.5 F3:1 E3:.5 C3:.5 E3:1 B2:.5 C#3:.5 D3:.5 E3:.5 F#3:.5 D3:.5 F#3:.5 B3:.5 A3:.5 F#3:.5 D3:.5 F#3:.5 A3:2 B3:.5 C#4:.5 D4:.5 E4:.5 F#4:.5 D4:.5 F#4:1 F4:.5 C#4:.5 F4:1 E4:.5 C4:.5 E4:1 B3:.5 C#4:.5 D4:.5 E4:.5 F#4:.5 D4:.5 F#4:.5 B4:.5 A4:.5 F#4:.5 D4:.5 F#4:.5 A4:2","Bm:4 C#:2 C:2 Bm:4 D:4 Bm:4 C#:2 C:2 Bm:4 D:4"],
+tell:[144,'brass',"B4:.25 B4:.25 B4:.5 B4:.25 B4:.25 B4:.5 B4:.25 B4:.25 E5:.5 F#5:.5 G#5:.5 B4:.25 B4:.25 B4:.5 B4:.25 B4:.25 B4:.5 E5:.25 G#5:.25 F#5:.5 D#5:.5 B4:.5 B4:.25 B4:.25 B4:.5 B4:.25 B4:.25 B4:.5 B4:.25 B4:.25 E5:.5 F#5:.5 G#5:.5 E5:.25 G#5:.25 B5:1.25 A5:.25 G#5:.25 F#5:.25 E5:.5 G#5:.5 E5:1","E:1 E:1 E:1 E:1 E:1 E:1 B:1 B:1 E:1 E:1 E:1 E:1 E:1.75 B:.75 E:1 E:1"],
+cancan:[152,'brass',"C5:2 D5:.5 F5:.5 E5:.5 D5:.5 G5:1 G5:1 G5:.5 A5:.5 E5:.5 F5:.5 D5:1 D5:1 D5:.5 F5:.5 E5:.5 D5:.5 C5:.5 C6:.5 B5:.5 A5:.5 G5:.5 F5:.5 E5:.5 D5:.5 C5:2","C:1 C:1 G:1 G:1 C:1 C:1 C:1 C:1 G:1 G:1 G:1 G:1 C:1 C:1 G:1 G:1 C:2"],
+swan:[84,'oboe',"E5:2 A4:.5 B4:.5 C5:.5 D5:.5 E5:1.5 C5:.5 E5:1.5 C5:.5 E5:1.5 A4:.5 C5:.5 A4:.5 F4:.5 C5:.5 A4:3","Am:4 Am:4 Am:2 F:2 Am:3"],
+skye:[126,'strings',"D4:1.5 E4:.5 D4:1 G4:2 G4:1 A4:1.5 B4:.5 A4:1 D5:3 B4:1.5 A4:.5 B4:1 E4:2 E4:1 D4:3","G:3 Em:3 Am:3 D:3 G:3 C:3 G:3"],
+grace:[92,'strings',"D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 G4:2 E4:1 D4:2 D4:1 G4:2 B4:.5 G4:.5 B4:2 A4:1 D5:4","-:1 G:3 G:3 C:3 G:3 G:3 G:3 D:4"],
+valk:[230,'brass',"B3:1.5 F#3:.5 B3:1 D4:3 B3:3 D4:1.5 B3:.5 D4:1 F#4:3 D4:3 F#4:1.5 D4:.5 F#4:1 A4:3 A3:3 D4:1.5 A3:.5 D4:1 F#4:5","Bm:9 Bm:9 D:9 D:8"],
+fifth:[200,'strings',"-:.5 G3:.5 G3:.5 G3:.5 D#3:3 -:1 F3:.5 F3:.5 F3:.5 D3:4 -:.5 G3:.5 G3:.5 G3:.5 D#3:.5 G#3:.5 G#3:.5 G#3:.5 G3:.5 D#4:.5 D#4:.5 D#4:.5 C4:2","oct"],
+toccata:[92,'organ',"A4:.2 G4:.2 A4:1.8 G4:.25 F4:.25 E4:.25 D4:.25 C#4:.8 D4:2 -:.6 A3:.2 G3:.2 A3:1.6 E3:.5 F3:.5 C#3:.5 D3:2 -:.4 A2:.2 G2:.2 A2:1.8 G2:.25 F2:.25 E2:.25 D2:.25 C#2:.8 D2:2.4","oct"],
+night:[138,'strings',"G4:1 -:.5 D4:.5 G4:1 -:.5 D4:.5 G4:.5 D4:.5 G4:.5 B4:.5 D5:2 C5:1 -:.5 A4:.5 C5:1 -:.5 A4:.5 C5:.5 A4:.5 F#4:.5 A4:.5 D4:2","oct"],
+ent:[84,'piano',"D4:.25 D#4:.25 E4:.25 C5:.5 E4:.25 C5:.5 E4:.25 C5:1.25 C5:.25 D5:.25 D#5:.25 E5:.25 C5:.25 D5:.25 E5:.5 B4:.25 D5:.5 C5:1.5","-:.5 C:1 C:1 C:1 C:1 C:1 G:.75 C:1.5"],
+hope:[88,'brass',"C5:2 B4:.5 C5:.5 D5:1 A4:2 G4:2 F4:2 E4:.5 F4:.5 G4:1 D4:4","C:4 F:2 C:2 F:2 C:2 G:4"],
+sailor:[150,'oboe',"A4:1 A4:.5 A4:.5 A4:1 A4:.5 A4:.5 A4:1 D4:1 F4:1 A4:1 G4:1 G4:.5 G4:.5 G4:1 G4:.5 G4:.5 G4:1 C4:1 E4:1 G4:1 A4:1 A4:.5 A4:.5 A4:1 A4:.5 A4:.5 A4:1 B4:1 C5:1 D5:1 C5:1 A4:1 G4:1 E4:1 D4:2 D4:2","Dm:2 Dm:2 Dm:2 Dm:2 C:2 C:2 C:2 C:2 Dm:2 Dm:2 Dm:2 Dm:2 C:2 C:2 Dm:4"],
+danube:[172,'strings',"D4:1 D4:1 F#4:1 A4:1 A4:1 A5:1 A5:1 -:1 F#5:1 F#5:1 -:2 D4:1 D4:1 F#4:1 A4:1 A4:1 A5:1 A5:1 -:1 G5:1 G5:1 -:2 C#4:1 C#4:1 E4:1 B4:1 B4:1 B5:1 B5:1 -:1 G5:1 G5:1","-:1 D:3 D:3 D:3 -:3 D:3 D:3 A:3 -:3 A:3 A:3 A:3"],
+morning:[138,'oboe',"G5:1 E5:1 D5:1 C5:1 D5:1 E5:1 G5:1 E5:1 D5:1 C5:1 D5:.5 E5:.5 D5:.5 E5:.5 G5:1 E5:1 G5:1 A5:1 E5:1 A5:1 G5:1 E5:1 D5:1 C5:3","C:6 C:6 Am:6 C:6"],
+plum:[108,'bells',"G5:.25 E5:.25 G5:.5 F#5:.5 D#5:.5 E5:.5 D5:.25 D5:.25 D5:.5 C#5:.25 C#5:.25 C#5:.5 C5:.25 C5:.25 C5:.5 B4:.25 E5:.25 C5:.25 E5:.25 B4:1","Em:2.5 Em:3 Em:2"],
+bride:[88,'organ',"C4:1 F4:.75 F4:.25 F4:2 C4:1 G4:.75 E4:.25 F4:2 C4:1 F4:.75 A#4:.25 A#4:1 A4:.75 G4:.25 F4:1 E4:.75 F4:.25 G4:2","F:4 C:2 F:2 F:2 A#:1 F:1 F:1 C:3"],
+auld:[104,'strings',"C4:1 F4:1.5 F4:.5 F4:1 A4:1 G4:1.5 F4:.5 G4:1 A4:1 F4:1.5 F4:.5 A4:1 C5:1 D5:3","-:1 F:4 C:4 F:4 A#:3"]};
 // Ready-made list for your own Apple Music playlist (titles only)
 const READY=[["Bohemian Rhapsody","Queen"],["Wannabe","Spice Girls"],["Mr Blue Sky","Electric Light Orchestra"],["Angels","Robbie Williams"],["Come On Eileen","Dexys Midnight Runners"],["Wonderwall","Oasis"],["Rolling in the Deep","Adele"],["Sweet Dreams (Are Made of This)","Eurythmics"],["Parklife","Blur"],["I'm Gonna Be (500 Miles)","The Proclaimers"]];
 const bars=(d,cs,ws)=>{let p=0,s=ws?ws.reduce((a,b)=>a+b):cs.length;return cs.map((c,i)=>{const w=(ws?ws[i]:1)/s,r=d==='v'?`x="${p*90}" width="${w*90+.3}" height="60"`:`y="${p*60}" height="${w*60+.3}" width="90"`;p+=w;return `<rect ${r} fill="${c}"/>`}).join('')};
@@ -2658,9 +2667,29 @@ function snd(k){if(!ac||mute)return;try{
 let clip=null,au=null;
 function hush(fade){if(clip){try{clip.gain.setTargetAtTime(0,ac.currentTime,fade?.4:.02)}catch{}clip=null}if(au){const a=au;au=null;if(!fade)a.pause();else{const t=setInterval(()=>{a.volume=Math.max(0,a.volume-.1);if(a.volume<=0){a.pause();clearInterval(t)}},90)}}}
 const STEP={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
-function tune(k){wake();hush();if(!ac||!TUNES[k])return;const[bpm,src]=TUNES[k],m=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;m.gain.value=.34;m.connect(lp).connect(ac.destination);clip=m;let t=ac.currentTime+.12;
- for(const x of src.split(' ')){const[n,b]=x.split(':'),d=b*60/bpm;if(n!=='-'){const oct=+n.slice(-1),f=440*2**((STEP[n[0]]+(n[1]==='#'?1:0)+oct*12-57)/12);
-  for(const[h,v,ty]of[[1,1,'triangle'],[2,.28,'sine'],[3,.1,'sine']]){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(v*.35,t+Math.max(.05,d*.7));g.gain.linearRampToValueAtTime(0,t+d*1.12+.06);o.connect(g).connect(m);o.start(t);o.stop(t+d*1.2+.1)}}t+=d}}
+// a small orchestra: each instrument is a set of oscillators, an envelope and a filter, played into a hall echo
+const INST={ // [wave, harmonic, level, detune in cents]..., attack, sustain level, release, filter, vibrato
+piano:{w:[['triangle',1,.8,0],['sine',2,.32,3],['sine',3,.14,0],['sine',4,.07,0]],a:.006,d:1,s:.12,r:.25,f:4200,v:0},
+pluck:{w:[['triangle',1,.9,0],['sawtooth',1,.16,5],['sine',2,.2,0]],a:.006,d:.32,s:.05,r:.1,f:2000,v:0},
+bells:{w:[['sine',1,.8,0],['sine',3,.25,0],['sine',4.2,.12,0]],a:.004,d:.9,s:.05,r:.5,f:7000,v:0},
+strings:{w:[['sawtooth',1,.3,-7],['sawtooth',1,.3,6],['sawtooth',1,.2,0],['triangle',2,.1,4]],a:.055,d:.2,s:.85,r:.16,f:2500,v:5},
+brass:{w:[['sawtooth',1,.42,-3],['sawtooth',1,.36,4],['triangle',2,.12,0]],a:.028,d:.12,s:.72,r:.09,f:1900,v:2},
+oboe:{w:[['square',1,.16,0],['triangle',1,.5,2],['sine',3,.16,0]],a:.04,d:.15,s:.82,r:.12,f:2900,v:6},
+organ:{w:[['sine',.5,.3,0],['sine',1,.5,0],['sine',2,.36,1],['sine',3,.16,0],['sine',4,.2,2],['sine',6,.08,0],['sine',8,.09,0]],a:.012,d:.01,s:1,r:.12,f:6000,v:0}};
+const CH={'':[0,4,7],m:[0,3,7]};
+const hz=n=>440*2**((n-57)/12),pitch=n=>STEP[n[0]]+(n[1]==='#'?1:0)+(+n.slice(-1))*12;
+function hall(c){const n=c.sampleRate*2.1|0,b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}const v=c.createConvolver();v.buffer=b;return v}
+function note(c,out,inst,f,t,d,lv){const I=INST[inst],g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(9000,I.f+f*1.4);
+ const e=g.gain,end=t+Math.max(d*.94,I.a+.03);e.setValueAtTime(0,t);e.linearRampToValueAtTime(lv,t+I.a);e.setTargetAtTime(lv*I.s,t+I.a,I.d/2.5);e.setTargetAtTime(0,end,I.r/3);
+ let vib;if(I.v&&d>.28){const o=c.createOscillator();vib=c.createGain();o.frequency.value=5.4;vib.gain.setValueAtTime(0,t);vib.gain.linearRampToValueAtTime(I.v*1.6,t+Math.min(d,.45));o.connect(vib);o.start(t);o.stop(end+I.r*2)}
+ for(const[ty,h,v,dt]of I.w){const o=c.createOscillator(),x=c.createGain();o.type=ty;o.frequency.value=f*h;o.detune.value=dt;x.gain.value=v;if(vib)vib.connect(o.detune);o.connect(x).connect(lp);o.start(t);o.stop(end+I.r*2)}lp.connect(g).connect(out)}
+function perform(c,k,t0){let[bpm,inst,mel,back]=TUNES[k];const B=60/bpm,len=mel.split(' ').reduce((a,x)=>a+ +x.split(':')[1],0);if(len*B<7.5){const gap=' -:'+Math.max(1,Math.round(1/B))+' ';mel+=gap+mel;if(back!=='oct')back+=gap+back}
+ const post=c.createGain();post.gain.value=1.55;const m=c.createGain(),dry=c.createGain(),wet=c.createGain(),v=hall(c),co=c.createDynamicsCompressor();m.gain.value=.55;dry.gain.value=.8;wet.gain.value=inst==='piano'?.16:.3;m.connect(dry).connect(co);m.connect(v).connect(wet).connect(co);co.connect(post).connect(c.destination);
+ let t=t0;for(const x of mel.split(' ')){const[n,b]=x.split(':'),d=b*B;if(n!=='-'){const p=pitch(n);note(c,m,inst,hz(p),t,d,.5);if(back==='oct'){note(c,m,inst,hz(p-12),t,d,.4);if(inst==='strings')note(c,m,'brass',hz(p-24<8?p-12:p-24),t,d,.2)}else if(inst==='brass')note(c,m,'strings',hz(p),t,d,.24)}t+=d}
+ const end=t;if(back!=='oct'){t=t0;const soft=inst==='piano'||inst==='pluck'||inst==='bells'?(inst==='piano'?'piano':'pluck'):inst==='organ'?'organ':'strings';for(const x of back.split(' ')){const[n,b]=x.split(':'),d=b*B;if(n!=='-'){const mn=n.endsWith('m'),rt=STEP[n[0]]+(n[1]==='#'?1:0);note(c,m,soft,hz(24+rt),t,d,.34);for(const q of CH[mn?'m':'']){let p=36+rt+q;if(p>46)p-=12;note(c,m,soft,hz(p),t,d,.13)}}t+=d}}
+ return{gain:m.gain,end}}
+function tune(k){wake();hush();if(!ac||!TUNES[k])return;clip=perform(ac,k,ac.currentTime+.12)}
+window.__perform=perform;
 const urls={},urlOf=o=>urls[o.id]||(urls[o.id]=URL.createObjectURL(o.blob));
 function song(o,secs){hush();if(!o?.blob)return;const a=new Audio(urlOf(o));au=a;const s=+o.start||0;a.addEventListener('loadedmetadata',()=>{if(s<a.duration)a.currentTime=s},{once:true});a.play().catch(()=>{});if(secs)setTimeout(()=>{if(au===a)hush(true)},secs*1000)}
 const store=(()=>{let d;const open=()=>d||(d=new Promise((ok,no)=>{const q=indexedDB.open('rkt-own',1);q.onupgradeneeded=()=>q.result.createObjectStore('o',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}));
@@ -2706,7 +2735,7 @@ function host(G){
  document.documentElement.classList.add('host');document.title=PARTY;awake();
  const web=/^https?:$/.test(location.protocol)&&!!location.host;
  const url=location.href.split('#')[0]+'#'+G.code;
- G.set.pick=!!G.set.pick;G.set.music=G.set.music||'hum';let own=[],lastClip=0;const seen={},heard=new Set();let up=0,lastTick=0,panel=null;
+ G.set.pick=!!G.set.pick;G.set.music=G.set.music||'tune';let own=[],lastClip=0;const seen={},heard=new Set();let up=0,lastTick=0,panel=null;
  root.innerHTML=`<div id="tv"><header class="top"><b>${esc(PARTY)}</b><span class="sp"></span><span class="net" id="net">Connecting</span><button data-a="count">Midnight countdown</button><button data-a="full">Full screen</button><button data-a="mute">${mute?'Sound off':'Sound on'}</button><button data-a="new">New game</button></header><main id="stage"></main><footer class="bot"><div id="chips"></div><button class="quiet" data-a="more" hidden>+15 seconds</button><button class="go" id="next" data-a="next"></button></footer></div>`;
  const stage=$('#stage'),chips=$('#chips'),nx=$('#next');
  const L=web?link(G.code,true,recv,n=>{up=n;net();if(n)cast()}):{n:()=>0,send(){}};
@@ -2722,7 +2751,7 @@ function host(G){
   const got=[];let pool=mix(free);while(got.length<n&&pool.length){const kd=i=>k==='hum'?BANK.hum[i][2]||'song':BANK[k][i][0],kinds=got.map(kd);let x=pool.findIndex(i=>!kinds.includes(kd(i)));if(x<0)x=0;got.push(pool.splice(x,1)[0])}
   used[k]=[...u,...got];mem.set('used',used);return got.map(i=>({i,p:mix([0,1,2,3])}))}
  function build(){const P=G.set.long==='p',F=G.set.long===true;G.prac=P;G.cats=Object.keys(CATS);if(!G.set.pick&&!F&&!P){const k=mix(G.cats).slice(0,4);G.cats=G.cats.filter(c=>k.includes(c))}G.per=F||P?4:3;const cat=()=>({type:'cat',c:null,items:[]}),fix=k=>PRACTICE[k].map((_,i)=>({i,p:mix([0,1,2,3])})),mine=own.filter(o=>o.title&&!o.off);
-  const plan=[];for(let i=0;i<(P?1:F?4:2);i++)plan.push(cat());const M=G.set.music,able=mix(G.teams.filter(t=>!t.manual)),hum=G.teams.length>1&&able.length&&(P||M!=='tune');if(P||M!=='hum'||!hum)plan.push({type:'tune',items:P?fix('tune'):draw('tune',F?5:3)});if(hum){const who=P?able.slice(0,1):F?[...able,...able]:able;plan.push({type:'hum',items:(P?mix([0,1]).slice(0,1).map(i=>({i})):draw('hum',who.length)).map((x,k)=>({i:x.i,who:who[k].id}))})}if(mine.length&&!P)plan.push({type:'own',items:mine.map(o=>({id:o.id}))});
+  const plan=[];for(let i=0;i<(P?1:F?4:2);i++)plan.push(cat());const M=G.set.music,able=mix(G.teams.filter(t=>!t.manual)),hum=G.teams.length>1&&able.length&&M!=='tune';if(M!=='hum'||!hum)plan.push({type:'tune',items:P?fix('tune'):draw('tune',F?8:4)});if(hum){const who=P?able.slice(0,1):F?[...able,...able]:able;plan.push({type:'hum',items:(P?mix([0,1]).slice(0,1).map(i=>({i})):draw('hum',who.length)).map((x,k)=>({i:x.i,who:who[k].id}))})}if(mine.length&&!P)plan.push({type:'own',items:mine.map(o=>({id:o.id}))});
   if(!P)for(let i=0;i<(F?4:2);i++)plan.push(cat());plan.push({type:'final',items:P?fix('final'):draw('final',1)});return plan}
  function enter(){G.k=0;if(rd().type==='cat'&&!rd().c&&!G.set.pick){fill(G.cats[0]);go('intro')}else if(rd().type==='cat'&&!rd().c){const low=Math.min(...G.teams.map(t=>t.score)),c=G.teams.filter(t=>t.score===low),few=Math.min(...c.map(t=>t.pk||0));G.picker=mix(c.filter(t=>(t.pk||0)===few))[0].id;go('pick')}else go('intro')}
  function fill(c){G.cats=G.cats.filter(x=>x!==c);const R=rd();R.c=c;R.items=G.prac?PRACTICE.cat.map((_,i)=>({i,p:mix([0,1,2,3])})):draw(c,G.per)}
@@ -2814,7 +2843,7 @@ function host(G){
  function buttons(){const p=G.phase;nx.hidden=p==='end'&&false;nx.textContent={lobby:'Start the quiz',pick:'Surprise us',intro:rd()?.type==='final'?'Take the wagers':'First question',stake:'Ask the question',q:'Reveal the answer',reveal:G.plan.length&&G.k+1<rd().items.length?'Next question':rd()?.type==='final'?'Crown the winners':'See the scores',score:'Next round',end:'Play again'}[p];nx.disabled=p==='lobby'&&!G.teams.length;nx.style.opacity=nx.disabled?.45:1;$('[data-a=more]').hidden=p!=='q'||!G.tot;}
  const lanes=()=>{const top=Math.max(1,...G.teams.map(t=>Math.max(t.score,t.prev))),H=s=>(s/top).toFixed(3);return{html:G.teams.map(t=>`<div class="lane"><div style="--h:${H(t.prev)}" data-h="${H(t.score)}"><strong style="color:${t.color}">${num(t.score)}</strong><b>${esc(t.name)}</b>${rocket(t.color,1)}</div></div>`).join('')}};
  function render(){const p=G.phase,q=['q','reveal'].includes(p)?Q():null,R=rd();
-  if(p==='lobby'){stage.innerHTML=`<div class="lobby">${card(1)}<div><h1>${esc(PARTY)}</h1><p class="look" style="margin-top:.7rem">${G.set.long==='p'?'Practice run: a few warm-up questions, none from the real quiz.':'Partners can both scan and join the same team.'}</p><div class="pad" id="pad"></div><div class="set">${seg('long',[[true,'Full, about 40'],[false,'Quick, about 16'],['p','Practice']])}<button class="quiet" data-a="sets">Settings</button><button class="quiet" data-a="own" id="ob"></button><form id="addf"><input type="text" id="addn" maxlength="22" placeholder="Team without a phone" aria-label="Name of a team without a phone" autocomplete="off"><button>Add</button></form></div></div></div>`;paintPad();ownBtn();
+  if(p==='lobby'){stage.innerHTML=`<div class="lobby">${card(1)}<div><h1>${esc(PARTY)}</h1><p class="look" style="margin-top:.7rem">${G.set.long==='p'?'Practice run: a few warm-up questions, none from the real quiz.':'Partners can both scan and join the same team.'}</p><div class="pad" id="pad"></div><div class="set">${seg('long',[[true,'Full, about 40'],[false,'Quick, about 17'],['p','Practice']])}<button class="quiet" data-a="sets">Settings</button><button class="quiet" data-a="own" id="ob"></button><form id="addf"><input type="text" id="addn" maxlength="22" placeholder="Team without a phone" aria-label="Name of a team without a phone" autocomplete="off"><button>Add</button></form></div></div></div>`;paintPad();ownBtn();
    $('#addf').onsubmit=e=>{e.preventDefault();const i=$('#addn');addTeam(rid(8),i.value,null,true);i.value='';wake()}}
   if(p==='intro')stage.innerHTML=`<div class="intro"><div><p class="soft">Round ${G.r+1} of ${G.plan.length}</p><h1>${esc(title(R))}</h1><p>${HOW(R.type,G.set.timed)}</p></div>${R.type==='hum'?mic('#ff6b57'):R.type==='tune'||R.type==='own'?disc():web?card(0):''}</div>`;
   if(p==='pick'){const t=team(G.picker)||G.teams[0];stage.innerHTML=`<div class="board"><h1><span style="color:${t.color}">${esc(t.name)}</span>, choose a category</h1><div>${G.cats.map(k=>`<button data-cat="${k}" style="--c:${COL[Object.keys(CATS).indexOf(k)%8]}">${CATS[k]}</button>`).join('')}</div><p class="look">${G.r?'The team in last place gets to pick.':'Picked at random to go first. After this, last place chooses.'}</p></div>`}
@@ -2834,7 +2863,7 @@ function host(G){
   $('#px').onclick=shut;const el=$('#pp');st?stakePad(el,maxStake(t.score),v=>{shut();stake(id,v)}):pad(el,Q(),t.joker&&rd().type!=='final',(a,j)=>{shut();accept(id,a,j)})}
  function shut(){panel?.remove();panel=null}
  function settings(){shut();panel=document.createElement('div');panel.className='cover';const row=(t,h)=>`<div class="srow"><b>${t}</b>${h}</div>`;
-  panel.innerHTML=`<div class="sheet wide"><h2>Settings</h2>${row('Music round',seg('music',[['hum','Teams perform hits'],['tune','Classical tunes'],['both','Both']]))}${row('Categories',seg('pick',[[false,'One after another'],[true,'Last place picks']]))}${row('Timer',seg('timed',[[false,'No timer'],[true,'Timed']]))}${row('Who can press Next',seg('nx',[[true,'Any phone'],[false,'Laptop only']]))}<button class="go" id="px">Done</button></div>`;
+  panel.innerHTML=`<div class="sheet wide"><h2>Settings</h2>${row('Music round',seg('music',[['tune','Classical pieces'],['hum','Guests perform hits'],['both','Both']]))}${row('Categories',seg('pick',[[false,'One after another'],[true,'Last place picks']]))}${row('Timer',seg('timed',[[false,'No timer'],[true,'Timed']]))}${row('Who can press Next',seg('nx',[[true,'Any phone'],[false,'Laptop only']]))}<button class="go" id="px">Done</button></div>`;
   document.body.append(panel);panel.onclick=click;$('#px').onclick=shut}
  // ---- songs and pictures from this laptop. Files never leave it.
  const live=()=>own.filter(o=>o.title&&!o.off).length;
@@ -2915,12 +2944,12 @@ function phone(code){
  setInterval(()=>{const i=$('.tbar i');if(i&&S)i.style.width=Math.max(0,Math.min(100,(end-Date.now())/(S.tot||1)*100))+'%'},200);setInterval(top,2000)}
 
 // =====================================================================  START
-const fresh=()=>({code:rid(6),epoch:Date.now(),seq:0,phase:'lobby',at:0,teams:[],plan:[],r:0,k:0,ans:{},res:{},stakes:{},set:{long:true,timed:false,nx:true,pick:false,music:'hum'}});
+const fresh=()=>({code:rid(6),epoch:Date.now(),seq:0,phase:'lobby',at:0,teams:[],plan:[],r:0,k:0,ans:{},res:{},stakes:{},set:{long:true,timed:false,nx:true,pick:false,music:'tune'}});
 function start(){const h=location.hash.slice(1).toUpperCase();if(/^[A-Z]{6}$/.test(h)){phone(h);return}
  const old=mem.get('game'),ok=old&&old.teams?.length&&Date.now()-old.at<12*36e5;let was;try{was=sessionStorage.getItem('rkt2-host')}catch{}
  if(was&&old){host(old);return}
  const R=[[8,34,-14,0],[38,4,4,1],[66,30,16,2]].map(([x,y,a,c])=>rocket(COL[c],1).replace('<svg','<svg style="left:'+x+'%;top:'+y+'%;transform:rotate('+a+'deg)"')).join('');
- root.innerHTML=`<div class="start"><div class="hero"><div class="in"><h1>${esc(PARTY)}</h1><p style="font-size:1.3rem;max-width:40rem">A quiz for the TV, played on your phones. Eight categories, a performing round, and send your team's rocket up the sky.</p><button class="go" id="h1">Host on this screen</button><button class="quiet" id="h3">Try a practice run</button>${ok?'<button class="quiet" id="h2">Carry on the last game</button>':''}<form id="cf"><input type="text" id="cc" maxlength="6" placeholder="Party code" aria-label="Party code" autocomplete="off"><button class="quiet">Join by code</button></form></div><div class="sky">${R}</div></div>${town}</div>`;
+ root.innerHTML=`<div class="start"><div class="hero"><div class="in"><h1>${esc(PARTY)}</h1><p style="font-size:1.3rem;max-width:40rem">A quiz for the TV, played on your phones. Eight categories, a music round, and send your team's rocket up the sky.</p><button class="go" id="h1">Host on this screen</button><button class="quiet" id="h3">Try a practice run</button>${ok?'<button class="quiet" id="h2">Carry on the last game</button>':''}<form id="cf"><input type="text" id="cc" maxlength="6" placeholder="Party code" aria-label="Party code" autocomplete="off"><button class="quiet">Join by code</button></form></div><div class="sky">${R}</div></div>${town}</div>`;
  $('#h1').onclick=()=>{wake();host(fresh())};$('#h3').onclick=()=>{wake();const g=fresh();g.set.long='p';host(g)};if(ok)$('#h2').onclick=()=>{wake();host(old)};
  $('#cf').onsubmit=e=>{e.preventDefault();const v=$('#cc').value.trim().toUpperCase();if(/^[A-Z]{6}$/.test(v))location.hash=v;else $('#cc').focus()};addEventListener('hashchange',()=>location.reload(),{once:true})}
 start();
