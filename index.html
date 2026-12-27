@@ -2687,7 +2687,7 @@ function host(G){
  document.documentElement.classList.add('host');document.title=PARTY;awake();
  const web=/^https?:$/.test(location.protocol)&&!!location.host;
  const url=location.href.split('#')[0]+'#'+G.code;
- let own=[],lastClip=0;const seen={},heard=new Set();let up=0,lastTick=0,panel=null;
+ G.set.pick=!!G.set.pick;let own=[],lastClip=0;const seen={},heard=new Set();let up=0,lastTick=0,panel=null;
  root.innerHTML=`<div id="tv"><header class="top"><b>${esc(PARTY)}</b><span class="sp"></span><span class="net" id="net">Connecting</span><button data-a="count">Midnight countdown</button><button data-a="full">Full screen</button><button data-a="mute">${mute?'Sound off':'Sound on'}</button><button data-a="new">New game</button></header><main id="stage"></main><footer class="bot"><div id="chips"></div><button class="quiet" data-a="more" hidden>+15 seconds</button><button class="go" id="next" data-a="next"></button></footer></div>`;
  const stage=$('#stage'),chips=$('#chips'),nx=$('#next');
  const L=web?link(G.code,true,recv,n=>{up=n;net();if(n)cast()}):{n:()=>0,send(){}};
@@ -2697,16 +2697,17 @@ function host(G){
  const save=()=>mem.set('game',G);
  // the running order: category rounds (teams choose), the music round, the house round, then the wager
  const bank=R=>G.prac?PRACTICE[R.type]:R.type==='cat'?BANK[R.c]:BANK[R.type];
- const title=R=>R.type==='cat'?(R.c?CATS[R.c]:'Pick a category'):HEAD[R.type];
+ const title=R=>R.type==='cat'?(G.prac?'Warm-up':R.c?CATS[R.c]:'Pick a category'):HEAD[R.type];
  function draw(k,n){const used=mem.get('used')||{},all=BANK[k].map((_,i)=>i);let u=(used[k]||[]).filter(i=>i<all.length),free=all.filter(i=>!u.includes(i));if(free.length<n){u=[];free=all}
   // mix the kinds of question within a round
   const got=[];let pool=mix(free);while(got.length<n&&pool.length){const kinds=got.map(i=>BANK[k][i][0]);let x=pool.findIndex(i=>!kinds.includes(BANK[k][i][0]));if(x<0)x=0;got.push(pool.splice(x,1)[0])}
   used[k]=[...u,...got];mem.set('used',used);return got.map(i=>({i,p:mix([0,1,2,3])}))}
- function build(){const P=G.set.long==='p',F=G.set.long===true;G.prac=P;G.cats=Object.keys(CATS);G.per=F||P?4:3;const cat=()=>({type:'cat',c:null,items:[]}),fix=k=>PRACTICE[k].map((_,i)=>({i,p:mix([0,1,2,3])})),mine=own.filter(o=>o.title&&!o.off);
+ function build(){const P=G.set.long==='p',F=G.set.long===true;G.prac=P;G.cats=Object.keys(CATS);if(!G.set.pick&&!F&&!P){const k=mix(G.cats).slice(0,4);G.cats=G.cats.filter(c=>k.includes(c))}G.per=F||P?4:3;const cat=()=>({type:'cat',c:null,items:[]}),fix=k=>PRACTICE[k].map((_,i)=>({i,p:mix([0,1,2,3])})),mine=own.filter(o=>o.title&&!o.off);
   const plan=[];for(let i=0;i<(P?1:F?4:2);i++)plan.push(cat());plan.push({type:'tune',items:P?fix('tune'):draw('tune',F?5:3)});if(mine.length&&!P)plan.push({type:'own',items:mine.map(o=>({id:o.id}))});
   if(!P)for(let i=0;i<(F?4:2);i++)plan.push(cat());plan.push({type:'final',items:P?fix('final'):draw('final',1)});return plan}
- function enter(){G.k=0;if(rd().type==='cat'&&!rd().c){const low=Math.min(...G.teams.map(t=>t.score)),c=G.teams.filter(t=>t.score===low),few=Math.min(...c.map(t=>t.pk||0));G.picker=mix(c.filter(t=>(t.pk||0)===few))[0].id;go('pick')}else go('intro')}
- function choose(c){if(G.phase!=='pick'||!G.cats.includes(c))return;G.cats=G.cats.filter(x=>x!==c);const t=team(G.picker);if(t)t.pk=(t.pk||0)+1;const R=rd();R.c=c;R.items=G.prac?PRACTICE.cat.map((_,i)=>({i,p:mix([0,1,2,3])})):draw(c,G.per);snd('go');go('intro')}
+ function enter(){G.k=0;if(rd().type==='cat'&&!rd().c&&!G.set.pick){fill(G.cats[0]);go('intro')}else if(rd().type==='cat'&&!rd().c){const low=Math.min(...G.teams.map(t=>t.score)),c=G.teams.filter(t=>t.score===low),few=Math.min(...c.map(t=>t.pk||0));G.picker=mix(c.filter(t=>(t.pk||0)===few))[0].id;go('pick')}else go('intro')}
+ function fill(c){G.cats=G.cats.filter(x=>x!==c);const R=rd();R.c=c;R.items=G.prac?PRACTICE.cat.map((_,i)=>({i,p:mix([0,1,2,3])})):draw(c,G.per)}
+ function choose(c){if(G.phase!=='pick'||!G.cats.includes(c))return;const t=team(G.picker);if(t)t.pk=(t.pk||0)+1;fill(c);snd('go');go('intro')}
  // full question, with the answer: stays on the TV
  function Q(){const it=cur();if(!it)return null;const R=rd();
   if(R.type==='own'){const o=own.find(x=>x.id===it.id)||{title:'(missing)',ask:'Name the song'};const alt=[o.title,o.title.replace(/\(.*?\)/g,'').trim(),(o.title.match(/\((.*?)\)/)||[])[1]].filter(Boolean);return{kind:'own',type:'type',text:o.ask,right:alt,fact:o.by||'',own:o,live:!o.blob,n:R.items.slice(0,G.k+1).filter(x=>{const y=own.find(z=>z.id===x.id);return y&&!y.blob}).length}}
@@ -2791,7 +2792,7 @@ function host(G){
  function buttons(){const p=G.phase;nx.hidden=p==='end'&&false;nx.textContent={lobby:'Start the quiz',pick:'Surprise us',intro:rd()?.type==='final'?'Take the wagers':'First question',stake:'Ask the question',q:'Reveal the answer',reveal:G.plan.length&&G.k+1<rd().items.length?'Next question':rd()?.type==='final'?'Crown the winners':'See the scores',score:'Next round',end:'Play again'}[p];nx.disabled=p==='lobby'&&!G.teams.length;nx.style.opacity=nx.disabled?.45:1;$('[data-a=more]').hidden=p!=='q'||!G.tot;}
  const lanes=()=>{const top=Math.max(1,...G.teams.map(t=>Math.max(t.score,t.prev))),H=s=>(s/top).toFixed(3);return{html:G.teams.map(t=>`<div class="lane"><div style="--h:${H(t.prev)}" data-h="${H(t.score)}"><strong style="color:${t.color}">${num(t.score)}</strong><b>${esc(t.name)}</b>${rocket(t.color,1)}</div></div>`).join('')}};
  function render(){const p=G.phase,q=['q','reveal'].includes(p)?Q():null,R=rd();
-  if(p==='lobby'){stage.innerHTML=`<div class="lobby">${card(1)}<div><h1>${esc(PARTY)}</h1><p class="look" style="margin-top:.7rem">${G.set.long==='p'?'Practice run: six warm-up questions, none from the real quiz.':'One phone per team is plenty. Partners can scan too and join the same team.'}</p><div class="pad" id="pad"></div><div class="set">${seg('long',[[true,'Full, 38 questions'],[false,'Quick, 16'],['p','Practice, 6']])}${seg('timed',[[false,'No timer'],[true,'Timed']])}${seg('nx',[[true,'Phones can press Next'],[false,'Laptop only']])}<button class="quiet" data-a="own" id="ob"></button><form id="addf"><input type="text" id="addn" maxlength="22" placeholder="Team without a phone" aria-label="Name of a team without a phone" autocomplete="off"><button>Add</button></form></div></div></div>`;paintPad();ownBtn();
+  if(p==='lobby'){stage.innerHTML=`<div class="lobby">${card(1)}<div><h1>${esc(PARTY)}</h1><p class="look" style="margin-top:.7rem">${G.set.long==='p'?'Practice run: six warm-up questions, none from the real quiz.':'One phone per team is plenty. Partners can scan too and join the same team.'}</p><div class="pad" id="pad"></div><div class="set">${seg('long',[[true,'Full, 38 questions'],[false,'Quick, 16'],['p','Practice, 6']])}${seg('timed',[[false,'No timer'],[true,'Timed']])}${seg('nx',[[true,'Phones can press Next'],[false,'Laptop only']])}${seg('pick',[[false,'Categories in order'],[true,'Teams pick']])}<button class="quiet" data-a="own" id="ob"></button><form id="addf"><input type="text" id="addn" maxlength="22" placeholder="Team without a phone" aria-label="Name of a team without a phone" autocomplete="off"><button>Add</button></form></div></div></div>`;paintPad();ownBtn();
    $('#addf').onsubmit=e=>{e.preventDefault();const i=$('#addn');addTeam(rid(8),i.value,null,true);i.value='';wake()}}
   if(p==='intro')stage.innerHTML=`<div class="intro"><div><p class="soft">Round ${G.r+1} of ${G.plan.length}</p><h1>${esc(title(R))}</h1><p>${HOW(R.type,G.set.timed)}</p></div>${R.type==='tune'||R.type==='own'?disc():web?card(0):''}</div>`;
   if(p==='pick'){const t=team(G.picker)||G.teams[0];stage.innerHTML=`<div class="board"><h1><span style="color:${t.color}">${esc(t.name)}</span>, choose a category</h1><div>${G.cats.map(k=>`<button data-cat="${k}" style="--c:${COL[Object.keys(CATS).indexOf(k)%8]}">${CATS[k]}</button>`).join('')}</div><p class="look">${G.r?'The team in last place gets to pick.':'Picked at random to go first. After this, last place chooses.'}</p></div>`}
@@ -2888,12 +2889,12 @@ function phone(code){
  setInterval(()=>{const i=$('.tbar i');if(i&&S)i.style.width=Math.max(0,Math.min(100,(end-Date.now())/(S.tot||1)*100))+'%'},200);setInterval(top,2000)}
 
 // =====================================================================  START
-const fresh=()=>({code:rid(6),epoch:Date.now(),seq:0,phase:'lobby',at:0,teams:[],plan:[],r:0,k:0,ans:{},res:{},stakes:{},set:{long:true,timed:false,nx:true}});
+const fresh=()=>({code:rid(6),epoch:Date.now(),seq:0,phase:'lobby',at:0,teams:[],plan:[],r:0,k:0,ans:{},res:{},stakes:{},set:{long:true,timed:false,nx:true,pick:false}});
 function start(){const h=location.hash.slice(1).toUpperCase();if(/^[A-Z]{6}$/.test(h)){phone(h);return}
  const old=mem.get('game'),ok=old&&old.teams?.length&&Date.now()-old.at<12*36e5;let was;try{was=sessionStorage.getItem('rkt2-host')}catch{}
  if(was&&old){host(old);return}
  const R=[[8,34,-14,0],[38,4,4,1],[66,30,16,2]].map(([x,y,a,c])=>rocket(COL[c],1).replace('<svg','<svg style="left:'+x+'%;top:'+y+'%;transform:rotate('+a+'deg)"')).join('');
- root.innerHTML=`<div class="start"><div class="hero"><div class="in"><h1>${esc(PARTY)}</h1><p style="font-size:1.3rem;max-width:40rem">A quiz for the TV, played on your phones. Pick your categories, name the tunes, and send your team's rocket up the sky.</p><button class="go" id="h1">Host on this screen</button><button class="quiet" id="h3">Try a practice run</button>${ok?'<button class="quiet" id="h2">Carry on the last game</button>':''}<form id="cf"><input type="text" id="cc" maxlength="6" placeholder="Party code" aria-label="Party code" autocomplete="off"><button class="quiet">Join by code</button></form></div><div class="sky">${R}</div></div>${town}</div>`;
+ root.innerHTML=`<div class="start"><div class="hero"><div class="in"><h1>${esc(PARTY)}</h1><p style="font-size:1.3rem;max-width:40rem">A quiz for the TV, played on your phones. Eight categories, a music round, and send your team's rocket up the sky.</p><button class="go" id="h1">Host on this screen</button><button class="quiet" id="h3">Try a practice run</button>${ok?'<button class="quiet" id="h2">Carry on the last game</button>':''}<form id="cf"><input type="text" id="cc" maxlength="6" placeholder="Party code" aria-label="Party code" autocomplete="off"><button class="quiet">Join by code</button></form></div><div class="sky">${R}</div></div>${town}</div>`;
  $('#h1').onclick=()=>{wake();host(fresh())};$('#h3').onclick=()=>{wake();const g=fresh();g.set.long='p';host(g)};if(ok)$('#h2').onclick=()=>{wake();host(old)};
  $('#cf').onsubmit=e=>{e.preventDefault();const v=$('#cc').value.trim().toUpperCase();if(/^[A-Z]{6}$/.test(v))location.hash=v;else $('#cc').focus()};addEventListener('hashchange',()=>location.reload(),{once:true})}
 start();
